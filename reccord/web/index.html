@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session" content="__SESSION__">
+  <title>RecCord · 我的 Discord 消息</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <aside id="sidebar">
+    <div class="brand"><img src="/mark.svg" alt="" width="34" height="34">RecCord</div>
+    <div class="library">
+      <nav id="views" aria-label="消息分类"></nav>
+      <div class="side-title"><span>会话</span><button class="icon" id="findChannel" title="搜索会话" data-icon="search"></button></div>
+      <input id="channelFilter" aria-label="筛选会话" placeholder="查找会话或服务器" hidden>
+      <div id="channels"></div>
+    </div>
+    <footer>
+      <button id="syncOpen"><span data-icon="sync"></span>同步与备份<span id="health"></span></button>
+      <button id="guideOpen"><span data-icon="help"></span>导入指南</button>
+    </footer>
+  </aside>
+  <button id="shade" hidden aria-label="关闭侧边栏"></button>
+  <main>
+    <header>
+      <button class="icon" id="menu" title="菜单" data-icon="menu"></button>
+      <div class="search">
+        <span data-icon="search"></span>
+        <input type="search" id="query" placeholder="搜索消息、会话或服务器" aria-label="搜索消息、会话或服务器" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </div>
+      <div class="actions">
+        <button id="export" class="outline" title="导出消息" disabled><span data-icon="download"></span><span>导出</span></button>
+        <button id="import" class="primary"><span data-icon="plus"></span>导入数据包</button>
+        <input type="file" id="file" accept=".zip,application/zip" hidden>
+      </div>
+    </header>
+    <div id="demoBar" hidden><span>正在浏览示例库 · 虚构内容仅供体验</span><button id="exitDemo">返回我的消息 <span data-icon="arrow"></span></button></div>
+    <div id="scroll">
+      <section>
+        <div class="heading">
+          <div class="title"><h1 id="title">全部消息</h1><span class="count" id="count">0</span></div>
+          <div class="tools">
+            <button id="date"><span data-icon="calendar"></span><span id="dateText">日期</span><span data-icon="down"></span></button>
+            <button id="sort"><span data-icon="sort"></span><span id="orderText">最新优先</span></button>
+          </div>
+        </div>
+        <div id="welcome" hidden>
+          <div id="drop">
+            <svg class="art" viewBox="0 0 240 158" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="tray" x2="0.08" y2="1"><stop stop-color="#a099fb"/><stop offset="1" stop-color="#7164e1"/></linearGradient>
+                <linearGradient id="sheet" x2="0.05" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#ebeaff"/></linearGradient>
+              </defs>
+              <ellipse cx="121" cy="142" rx="77" ry="8" fill="#e1dcf8" opacity=".55"/>
+              <path d="M47 89l16-40a9 9 0 0 1 9-6h94a10 10 0 0 1 9 6l17 40-12 36H58z" fill="#6357d1"/>
+              <g transform="rotate(-12 105 74)">
+                <rect x="73" y="13" width="93" height="97" rx="11" fill="#cdc9ff" stroke="#afa7fa" stroke-width="1.5"/>
+                <rect x="81" y="22" width="93" height="94" rx="11" fill="url(#sheet)" stroke="#b8b2f6" stroke-width="1.5"/>
+                <rect x="92" y="37" width="22" height="22" rx="7" fill="#8579ed"/>
+                <path d="M97 46h12m-12 4h7" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M122 43h36m-36 8h26M94 71h62m-62 9h43" stroke="#d3cef9" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g transform="rotate(12 169 62)"><path d="M146 39h41a11 11 0 0 1 11 11v17a11 11 0 0 1-11 11h-7v10l-13-10h-21a11 11 0 0 1-11-11V50a11 11 0 0 1 11-11" fill="#fff" stroke="#c6befa" stroke-width="1.5"/>
+              <g fill="#9082f1"><circle cx="155" cy="59" r="3"/><circle cx="166" cy="59" r="3"/><circle cx="177" cy="59" r="3"/></g></g>
+              <path d="M50 86h35c9 0 10 14 19 14h31c10 0 10-14 19-14h35c5 0 8 4 7 9l-8 36a11 11 0 0 1-11 9H62a11 11 0 0 1-11-9l-8-36c-1-5 2-9 7-9" fill="url(#tray)" stroke="#7166e5" stroke-width="1.5"/>
+              <path d="M104 117h31" stroke="#f4f3ff" stroke-linecap="round" stroke-width="6"/>
+              <path d="M45 18q0 12 12 12-12 0-12 12 0-12-12-12 12 0 12-12" fill="#f3b656"/>
+              <path d="M207 86q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9" fill="#aca6f6"/>
+              <circle cx="27" cy="80" r="3.5" fill="#cac4fb"/><circle cx="190" cy="21" r="3" fill="#f5c376"/>
+            </svg>
+            <h2>把散落的消息收在一起</h2>
+            <p>将 Discord 官方 ZIP 数据包拖到这里，或从电脑选择文件。</p>
+            <button id="choose" class="primary"><span data-icon="upload"></span>选择数据包</button>
+            <button id="preview">先体验示例库 <span data-icon="arrow"></span></button>
+          </div>
+          <div class="tips">
+            <button id="how"><span data-icon="book"></span>如何获取 Discord 数据包？<span data-icon="arrow"></span></button>
+            <span><span data-icon="shield"></span>数据仅保存在本机</span>
+          </div>
+        </div>
+        <div id="empty" hidden><span data-icon="search"></span><h2>没有匹配的消息</h2><button id="reset" class="outline">清除筛选</button></div>
+        <div id="feed"></div>
+        <button id="more" class="outline" hidden>加载更多</button>
+      </section>
+    </div>
+  </main>
+  <dialog id="dialog" aria-labelledby="modalTitle">
+    <div class="modal-head"><h2 id="modalTitle"></h2><button class="icon" id="close" title="关闭" data-icon="x"></button></div>
+    <div id="modalBody"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
